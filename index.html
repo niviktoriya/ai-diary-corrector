@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 한국어 일기 교정 서비스</title>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background shapes -->
+  <div class="decor-bg"></div>
+  <div class="decor-bg-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="container header-inner">
+        <div class="logo">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>바른글 AI 일기교정</span>
+        </div>
+        <div class="nav-user" id="nav-user-area" style="display: none;">
+          <span id="nav-user-info" style="font-weight: 500; font-size: 0.95rem; color: var(--text-main);">
+            <i class="fa-solid fa-user" style="color: var(--primary); margin-right: 5px;"></i>
+            <span id="nav-username">홍길동</span>님
+          </span>
+          <button class="btn btn-outline btn-sm" id="btn-logout">
+            <i class="fa-solid fa-right-from-bracket"></i> 로그아웃
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+      
+      <!-- 1. 로그인 뷰 -->
+      <section id="view-login" class="view-section active">
+        <div class="auth-wrapper">
+          <div class="auth-header">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h2>환영합니다!</h2>
+            <p style="color: var(--text-muted);">한국어 일기를 쓰고 AI 교정을 받아보세요.</p>
+          </div>
+          <div class="card">
+            <form id="form-login">
+              <div class="form-group">
+                <label for="login-id">아이디</label>
+                <input type="text" id="login-id" class="form-control" placeholder="아이디를 입력하세요" required>
+              </div>
+              <div class="form-group">
+                <label for="login-pw">비밀번호</label>
+                <input type="password" id="login-pw" class="form-control" placeholder="비밀번호를 입력하세요" required>
+              </div>
+              <div class="error-message" id="login-error">아이디 또는 비밀번호가 일치하지 않습니다.</div>
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                <i class="fa-solid fa-right-to-bracket"></i> 로그인
+              </button>
+            </form>
+          </div>
+          <div class="auth-footer">
+            아직 계정이 없으신가요? <a href="#" id="link-go-signup">회원가입하기</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 회원가입 뷰 -->
+      <section id="view-signup" class="view-section">
+        <div class="auth-wrapper" style="max-width: 550px;">
+          <div class="auth-header">
+            <i class="fa-solid fa-user-plus"></i>
+            <h2>회원가입</h2>
+            <p style="color: var(--text-muted);">서비스 이용을 위해 학생 정보를 입력해주세요.</p>
+          </div>
+          <div class="card">
+            <form id="form-signup">
+              <div class="form-group">
+                <label for="signup-name">이름 (Full Name)</label>
+                <input type="text" id="signup-name" class="form-control" placeholder="이름을 입력하세요" required>
+              </div>
+              <div class="form-group">
+                <label for="signup-phone">전화번호</label>
+                <input type="tel" id="signup-phone" class="form-control" placeholder="예: 010-1234-5678" required>
+              </div>
+              <div class="form-group">
+                <label for="signup-birthdate">생년월일</label>
+                <input type="date" id="signup-birthdate" class="form-control" required>
+              </div>
+              <div class="input-row">
+                <div class="form-group">
+                  <label for="signup-nationality">국적</label>
+                  <select id="signup-nationality" class="form-control" required>
+                    <option value="" disabled selected>선택하세요</option>
+                    <option value="미국">미국 (USA)</option>
+                    <option value="중국">중국 (China)</option>
+                    <option value="베트남">베트남 (Vietnam)</option>
+                    <option value="러시아">러시아 (Russia)</option>
+                    <option value="일본">일본 (Japan)</option>
+                    <option value="몽골">몽골 (Mongolia)</option>
+                    <option value="우즈베키스탄">우즈베키스탄 (Uzbekistan)</option>
+                    <option value="기타">기타 (Other)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="signup-native-lang">모국어 (Native Language)</label>
+                  <select id="signup-native-lang" class="form-control" required>
+                    <option value="" disabled selected>선택하세요</option>
+                    <option value="영어">영어 (English)</option>
+                    <option value="중국어">중국어 (Chinese)</option>
+                    <option value="베트남어">베트남어 (Vietnamese)</option>
+                    <option value="러시아어">러시아어 (Russian)</option>
+                    <option value="일본어">일본어 (Japanese)</option>
+                    <option value="기타">기타 (Other)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="signup-korean-level">한국어 능력 수준</label>
+                <select id="signup-korean-level" class="form-control" required>
+                  <option value="" disabled selected>선택하세요</option>
+                  <option value="초급">초급 (Beginner - TOPIK 1~2급)</option>
+                  <option value="중급">중급 (Intermediate - TOPIK 3~4급)</option>
+                  <option value="고급">고급 (Advanced - TOPIK 5~6급)</option>
+                </select>
+              </div>
+              
+              <hr style="margin: 25px 0; border: 0; border-top: 1px solid var(--border);">
+
+              <div class="form-group">
+                <label for="signup-id">아이디</label>
+                <div class="input-with-btn">
+                  <input type="text" id="signup-id" class="form-control" placeholder="아이디를 입력하세요" required>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-check-duplicate">중복 확인</button>
+                </div>
+                <div class="error-message" id="signup-id-error">이미 사용 중인 아이디입니다.</div>
+                <div class="success-message" id="signup-id-success">사용 가능한 아이디입니다.</div>
+              </div>
+              <div class="form-group">
+                <label for="signup-pw">비밀번호</label>
+                <input type="password" id="signup-pw" class="form-control" placeholder="8자 이상 입력하세요" required>
+              </div>
+              <div class="form-group">
+                <label for="signup-pw-confirm">비밀번호 확인</label>
+                <input type="password" id="signup-pw-confirm" class="form-control" placeholder="비밀번호를 한번 더 입력하세요" required>
+                <div class="error-message" id="signup-pw-error">비밀번호가 일치하지 않습니다.</div>
+              </div>
+              
+              <div class="error-message" id="signup-general-error" style="margin-bottom: 15px;">필수 정보를 모두 입력하고 아이디 중복 확인을 해주세요.</div>
+              
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-user-check"></i> 회원가입 완료
+              </button>
+            </form>
+          </div>
+          <div class="auth-footer">
+            이미 계정이 있으신가요? <a href="#" id="link-go-login">로그인하기</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 메인 화면 (대시보드) 뷰 -->
+      <section id="view-main" class="view-section">
+        <div class="dashboard-grid">
+          <!-- 왼쪽 프로필 요약 카드 -->
+          <div class="profile-card card">
+            <div class="avatar-wrapper">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h3 class="profile-name" id="main-user-name">학습자 이름</h3>
+            <p id="main-user-nationality" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">국적: 베트남</p>
+            
+            <div class="profile-meta">
+              <span class="badge badge-primary" id="main-korean-level">
+                <i class="fa-solid fa-award"></i> 한국어 수준: 중급
+              </span>
+              <span class="badge badge-secondary" id="main-native-lang">
+                <i class="fa-solid fa-language"></i> 모국어: 베트남어
+              </span>
+            </div>
+
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-val" id="stat-total-diaries">0</span>
+                <span class="stat-lbl">작성한 일기</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-val" id="stat-today-date">06/21</span>
+                <span class="stat-lbl">오늘 날짜</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽 작업 공간 및 최근 일기 목록 -->
+          <div>
+            <div class="dashboard-actions">
+              <button class="btn btn-primary btn-block" id="btn-go-write" style="padding: 18px 24px; font-size: 1.1rem; border-radius: var(--radius-md);">
+                <i class="fa-solid fa-pen-fancy"></i> 한국어 일기 쓰기
+              </button>
+            </div>
+
+            <div class="section-title">
+              <h3>최근 작성한 일기</h3>
+              <button class="btn btn-outline btn-sm" id="btn-go-history">전체 보기 <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i></button>
+            </div>
+
+            <div id="recent-diaries-container" class="diary-list">
+              <!-- JS로 렌더링 -->
+              <div class="empty-state">
+                <i class="fa-regular fa-folder-open"></i>
+                <p>아직 작성된 일기가 없습니다.<br>첫 일기를 써보세요!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 일기 작성 뷰 -->
+      <section id="view-write" class="view-section">
+        <div class="writer-header">
+          <div>
+            <button class="btn btn-outline btn-sm" id="btn-write-back" style="padding: 6px 12px; margin-bottom: 10px;">
+              <i class="fa-solid fa-arrow-left"></i> 뒤로가기
+            </button>
+            <h2 style="font-weight: 700; font-size: 1.6rem;">새로운 한국어 일기 작성</h2>
+          </div>
+          <div class="date-badge">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="write-current-date">2026년 06월 21일</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="form-write-diary">
+            <div class="form-group">
+              <label for="write-title">일기 제목</label>
+              <input type="text" id="write-title" class="form-control" placeholder="일기 제목을 입력해 주세요" style="font-size: 1.1rem; font-weight: 600;" required>
+            </div>
+            <div class="form-group">
+              <label for="write-content">일기 내용 (한국어로 작성해 보세요!)</label>
+              <textarea id="write-content" class="form-control textarea-autosize" placeholder="오늘 어떤 일이 있었나요? 한국어로 적어보세요.&#10;예시 문장을 넣어서 테스트해보세요:&#10;- 저는 학교에 갔어요 그리고 밥을 먹었어요&#10;- 기분이 좋았다 왜냐하면 친구를 만났다&#10;- 한국어 공부는 어렵다 하지만 재미있다" required></textarea>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 10px;">
+              <button type="button" class="btn btn-outline" id="btn-write-cancel">취소</button>
+              <button type="submit" class="btn btn-primary" id="btn-write-submit">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI 교정하고 저장하기
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. AI 교정 결과 및 비교 뷰 -->
+      <section id="view-correction" class="view-section">
+        <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <h2 style="font-weight: 700; font-size: 1.6rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--secondary);"></i> AI 첨삭 교정 결과
+            </h2>
+            <p id="correction-date" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">작성일: 2026년 06월 21일</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-correction-close">
+            <i class="fa-solid fa-house"></i> 메인화면으로
+          </button>
+        </div>
+
+        <div class="card" style="padding: 20px; margin-bottom: 20px; border-left: 5px solid var(--primary-hover);">
+          <h3 id="correction-title-display" style="font-size: 1.25rem; font-weight: 700; margin-bottom: 5px;">일기 제목</h3>
+        </div>
+
+        <!-- 비교 기능 (좌: 원문, 우: 교정본) -->
+        <div class="comparison-container">
+          <div class="compare-card">
+            <div class="compare-title original">
+              <i class="fa-solid fa-triangle-exclamation"></i> 내가 쓴 원문 (Original)
+            </div>
+            <div class="compare-box original" id="compare-box-original">
+              사용자가 쓴 원문 내용이 나옵니다.
+            </div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-title corrected">
+              <i class="fa-solid fa-circle-check"></i> AI 교정한 문장 (Corrected)
+            </div>
+            <div class="compare-box corrected" id="compare-box-corrected">
+              AI가 교정한 문장 내용이 나옵니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- 상세 설명 카드 목록 -->
+        <div class="feedback-section-title">
+          <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
+          <span>상세 교정 피드백 (Detailed Explanations)</span>
+        </div>
+        
+        <div class="feedback-cards" id="feedback-cards-container">
+          <!-- JS로 카드가 추가됨 -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 15px; margin-top: 30px;">
+          <button class="btn btn-outline" id="btn-correction-to-history">
+            <i class="fa-solid fa-list"></i> 전체 일기 목록
+          </button>
+          <button class="btn btn-primary" id="btn-correction-confirm">
+            <i class="fa-solid fa-check"></i> 확인 완료
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. 전체 일기 보기 (모아보기) 뷰 -->
+      <section id="view-history" class="view-section">
+        <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 style="font-weight: 700; font-size: 1.6rem;">나의 일기 모아보기</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">그동안 작성한 한국어 일기와 AI 교정 내역입니다.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-history-back">
+            <i class="fa-solid fa-arrow-left"></i> 대시보드로
+          </button>
+        </div>
+
+        <!-- 필터 및 검색바 -->
+        <div class="card" style="padding: 20px; margin-bottom: 20px;">
+          <div class="filter-bar">
+            <div class="form-group" style="margin-bottom: 0;">
+              <input type="text" id="history-search" class="form-control" placeholder="제목 또는 내용으로 일기 검색...">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <select id="history-sort" class="form-control">
+                <option value="desc">최신 작성 순</option>
+                <option value="asc">과거 작성 순</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="history-list-container" class="diary-list">
+          <!-- JS로 일기 목록을 채움 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: auto; padding: 25px 0; border-top: 1px solid var(--border); background-color: white; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+      <div class="container">
+        <p>&copy; 2026 바른글 AI 한국어 교육 교정 서비스. 과제 제출용 데모 프로젝트입니다.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast" id="toast-notification">
+    <i class="fa-solid fa-circle-info"></i>
+    <span id="toast-message">메시지 내용</span>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
